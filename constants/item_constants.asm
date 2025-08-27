@@ -40,15 +40,27 @@ DEF SAFARI_ROCK EQU CASCADEBADGE ; overload
 	const ESCAPE_ROPE   ; $1D
 	const REPEL         ; $1E
 	const OLD_AMBER     ; $1F
-	const FIRE_STONE    ; $20
-	const THUNDER_STONE ; $21
-	const WATER_STONE   ; $22
 	const HP_UP         ; $23
 	const PROTEIN       ; $24
 	const IRON          ; $25
 	const CARBOS        ; $26
 	const CALCIUM       ; $27
 	const RARE_CANDY    ; $28
+	const FIRE_STONE    ; $20
+	const THUNDER_STONE ; $21
+	const WATER_STONE   ; $22
+	const GRASS_STONE		;	$54
+	const ICE_STONE			;	$55
+	const FIGHT_STONE		;	$56
+	const POISN_STONE		; $57
+	const GROUN_STONE		; $58
+	const FLY_STONE			;	$59
+	const PSYCH_STONE		;	$5A
+	const BUG_STONE			;	$5B
+	const ROCK_STONE		;	$5C
+	const GHOST_STONE		;	$5D
+	const DRAG_STONE		;	$5E
+	const NORML_STONE		; $5F
 	const DOME_FOSSIL   ; $29
 	const HELIX_FOSSIL  ; $2A
 	const SECRET_KEY    ; $2B
@@ -95,20 +107,20 @@ DEF SAFARI_ROCK EQU CASCADEBADGE ; overload
 DEF NUM_ITEMS EQU const_value - 1
 
 ; elevator floors use item IDs
-	const FLOOR_B2F     ; $54
-	const FLOOR_B1F     ; $55
-	const FLOOR_1F      ; $56
-	const FLOOR_2F      ; $57
-	const FLOOR_3F      ; $58
-	const FLOOR_4F      ; $59
-	const FLOOR_5F      ; $5A
-	const FLOOR_6F      ; $5B
-	const FLOOR_7F      ; $5C
-	const FLOOR_8F      ; $5D
-	const FLOOR_9F      ; $5E
-	const FLOOR_10F     ; $5F
-	const FLOOR_11F     ; $60
-	const FLOOR_B4F     ; $61
+	const FLOOR_B2F     ; $60 <- $54
+	const FLOOR_B1F     ; $61 <- $55
+	const FLOOR_1F      ; $62 <- $56
+	const FLOOR_2F      ; $63 <- $57
+	const FLOOR_3F      ; $64 <- $58
+	const FLOOR_4F      ; $65 <- $59
+	const FLOOR_5F      ; $66 <- $5A
+	const FLOOR_6F      ; $67 <- $5B
+	const FLOOR_7F      ; $68 <- $5C
+	const FLOOR_8F      ; $69 <- $5D
+	const FLOOR_9F      ; $6A <- $5E
+	const FLOOR_10F     ; $6B <- $5F
+	const FLOOR_11F     ; $6C <- $60
+	const FLOOR_B4F     ; $6D <- $61
 DEF NUM_FLOORS EQU const_value - 1 - NUM_ITEMS
 
 	const_next $C4

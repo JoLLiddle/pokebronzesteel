@@ -54,7 +54,7 @@
 	const DEX_VILEPLUME  ; 48
 	const DEX_PARAS      ; 49
 	const DEX_PARASECT   ; 50
-	const DEX_VENONAT    ; 51 INCORRECT NUMBERS FROM HERE
+	const DEX_VENONAT    ; 51 
 	const DEX_BUTTERFREE ; 52
 	const DEX_DIGLETT    ; 53
 	const DEX_DUGTRIO    ; 54

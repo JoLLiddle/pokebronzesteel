@@ -31,15 +31,27 @@ ItemNames::
 	li "ESCAPE ROPE"
 	li "REPEL"
 	li "OLD AMBER"
-	li "FIRE STONE"
-	li "THUNDERSTONE"
-	li "WATER STONE"
 	li "HP UP"
 	li "PROTEIN"
 	li "IRON"
 	li "CARBOS"
 	li "CALCIUM"
 	li "RARE CANDY"
+	li "FIRE STONE"
+	li "THUNDERSTONE"
+	li "WATER STONE"
+	li "GRASS STONE"		;	$54
+	li "ICE STONE"	;	$55
+	li "FIGHT STONE"		;	$56
+	li "POISONSTONE"		; $57
+	li "GROUNDSTONE"		; $58
+	li "FLY STONE"	;	$59
+	li "PSYCH STONE"		;	$5A
+	li "BUG STONE"	;	$5B
+	li "ROCK STONE"	;	$5C
+	li "GHOSTSTONE"		;	$5D
+	li "DRAGONSTONE"	;	$5E
+	li "NORMALSTONE"		; $5F
 	li "DOME FOSSIL"
 	li "HELIX FOSSIL"
 	li "SECRET KEY"
