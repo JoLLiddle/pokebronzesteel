@@ -3,7 +3,7 @@
 	db  40,  40,  50, 65,  55
 	;   hp  atk  def  spd  spc
 
-	db NORMAL, NORMAL ; type
+	db NORMAL, FIRE ; type
 	db 255 ; catch rate
 	db 58 ; base exp
 

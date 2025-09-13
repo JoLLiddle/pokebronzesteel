@@ -405,6 +405,23 @@ ShowPokedexDataInternal:
 	call ClearScreen
 	ld a, [wPokedexNum]
 	ld [wCurPartySpecies], a
+	ld [wCurSpecies], a
+	
+	push af
+	push bc
+	push de
+	push hl
+
+	;Type needs to be saved before RunPaletteCommand is called -> SetPal_Pokedex
+	call GetMonHeader 
+	ld a, [wMonHType2]
+	ld [wTypeBuffer], a
+
+	pop hl
+	pop de
+	pop bc
+	pop af
+
 	push af
 	ld b, SET_PAL_POKEDEX
 	call RunPaletteCommand
@@ -500,6 +517,8 @@ ShowPokedexDataInternal:
 	call Delay3
 	call GBPalNormal
 	call GetMonHeader ; load pokemon picture location
+	;ld a, [wMonHType2]
+	;ld [wTypeBuffer], a
 	hlcoord 1, 1
 	call LoadFlippedFrontSpriteByMonIndex ; draw pokemon picture
 	ld a, [wCurPartySpecies]

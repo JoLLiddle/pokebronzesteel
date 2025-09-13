@@ -30,10 +30,14 @@ SetPal_Battle:
 	ld de, wPalPacket
 	ld bc, $10
 	call CopyData
+	ld a, [wBattleMonType2]
+	ld [wTypeBuffer], a
 	ld a, [wPlayerBattleStatus3]
 	ld hl, wBattleMonSpecies
 	call DeterminePaletteID
 	ld b, a
+	ld a, [wEnemyMonType2]
+	ld [wTypeBuffer], a
 	ld a, [wEnemyBattleStatus3]
 	ld hl, wEnemyMonSpecies2
 	call DeterminePaletteID
@@ -69,6 +73,8 @@ SetPal_StatusScreen:
 	ld de, wPalPacket
 	ld bc, $10
 	call CopyData
+	ld a, [wLoadedMonType2]
+	ld [wTypeBuffer], a
 	ld a, [wCurPartySpecies]
 	cp NUM_POKEMON_INDEXES + 1
 	jr c, .pokemon
@@ -97,6 +103,8 @@ SetPal_Pokedex:
 	ld de, wPalPacket
 	ld bc, $10
 	call CopyData
+	;ld a, [wMonHType2]
+	;ld [wTypeBuffer], a
 	ld a, [wCurPartySpecies]
 	call DeterminePaletteIDOutOfBattle
 	ld hl, wPalPacket + 3
@@ -287,7 +295,14 @@ DeterminePaletteIDOutOfBattle:
 .skipDexNumConversion
 	ld e, a
 	ld d, 0
+	ld a, [wTypeBuffer]
+	cp FIRE
+	jr z, .palFire
 	ld hl, MonsterPalettes ; not just for Pokemon, Trainers use it too
+	jr .palFinish
+.palFire
+	ld hl, MonsterPalettes2
+.palFinish
 	add hl, de
 	ld a, [hl]
 	ret
@@ -1008,6 +1023,23 @@ TransferMonPal:
 	pop af
 	jp TransferCurBGPData
 .isMon	
+
+	ld [wCurSpecies], a
+	push af
+	push bc
+	push de
+	push hl
+
+	;Type needs to be saved before DeterminePaletteIDOutOfBattle is called
+	call GetMonHeader 
+	ld a, [wMonHType2]
+	ld [wTypeBuffer], a
+
+	pop hl
+	pop de
+	pop bc
+	pop af
+
 	call DeterminePaletteIDOutOfBattle
 	jr .back
 

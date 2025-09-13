@@ -65,6 +65,8 @@ DrawHP_:
 ; Predef 0x37
 StatusScreen:
 	call LoadMonData
+	;ld a, [wLoadedMonType2]
+	;ld [wTypeBuffer], a
 	ld a, [wMonDataLocation]
 	cp BOX_DATA
 	jr c, .DontRecalculate

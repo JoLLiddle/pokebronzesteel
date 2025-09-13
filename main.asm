@@ -88,11 +88,11 @@ INCLUDE "engine/menus/party_menu.asm"
 INCLUDE "gfx/player.asm"
 INCLUDE "engine/overworld/turn_sprite.asm"
 INCLUDE "engine/menus/start_sub_menus.asm"
-INCLUDE "engine/items/tms.asm"
+;INCLUDE "engine/items/tms.asm"
 INCLUDE "engine/battle/end_of_battle.asm"
 INCLUDE "engine/battle/wild_encounters.asm"
-INCLUDE "engine/battle/move_effects/recoil.asm"
-INCLUDE "engine/battle/move_effects/conversion.asm"
+;INCLUDE "engine/battle/move_effects/recoil.asm"
+;INCLUDE "engine/battle/move_effects/conversion.asm"
 INCLUDE "engine/battle/move_effects/haze.asm"
 INCLUDE "engine/battle/get_trainer_name.asm"
 INCLUDE "engine/math/random.asm"
@@ -106,6 +106,7 @@ INCLUDE "engine/overworld/emotion_bubbles.asm"
 INCLUDE "engine/events/evolve_trade.asm"
 INCLUDE "engine/battle/move_effects/substitute.asm"
 INCLUDE "engine/menus/pc.asm"
+INCLUDE "engine/items/tms.asm"
 
 
 SECTION "Play Time", ROMX
@@ -149,6 +150,9 @@ SECTION "Battle Engine 3", ROMX
 ;INCLUDE "engine/battle/print_type.asm"
 INCLUDE "engine/battle/save_trainer_name.asm"
 INCLUDE "engine/battle/move_effects/focus_energy.asm"
+INCLUDE "engine/battle/move_effects/recoil.asm"
+INCLUDE "engine/battle/move_effects/conversion.asm"
+;INCLUDE "engine/battle/move_effects/haze.asm"
 
 
 SECTION "Battle Engine 4", ROMX
@@ -319,9 +323,9 @@ INCLUDE "engine/battle/ghost_marowak_anim.asm"
 INCLUDE "engine/battle/battle_transitions.asm"
 INCLUDE "engine/items/town_map.asm"
 INCLUDE "engine/gfx/mon_icons.asm"
-INCLUDE "engine/events/in_game_trades.asm"
+;INCLUDE "engine/events/in_game_trades.asm"
 INCLUDE "engine/gfx/palettes.asm"
-INCLUDE "engine/menus/save.asm"
+;INCLUDE "engine/menus/save.asm"
 
 
 SECTION "Itemfinder 1", ROMX
@@ -329,6 +333,8 @@ SECTION "Itemfinder 1", ROMX
 INCLUDE "engine/movie/credits.asm"
 INCLUDE "engine/pokemon/status_ailments.asm"
 INCLUDE "engine/items/itemfinder.asm"
+INCLUDE "engine/events/in_game_trades.asm"
+INCLUDE "engine/menus/save.asm"
 
 
 SECTION "Vending Machine", ROMX

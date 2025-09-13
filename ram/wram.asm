@@ -2040,7 +2040,9 @@ wBGPPalsBuffer:: ds NUM_ACTIVE_PALS * PAL_SIZE ; 32 bytes
 wdef5:: db
 ;;;;;;
 
-	ds 4 ; unused save file 4 bytes
+wTypeBuffer:: db
+
+	ds 3 ; unused save file 2 bytes
 
 wObtainedHiddenItemsFlags:: flag_array MAX_HIDDEN_ITEMS
 

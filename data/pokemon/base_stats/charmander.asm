@@ -3,7 +3,7 @@
 	db  39,  60,  43,  67,  40
 	;   hp  atk  def  spd  spc
 
-	db ICE, DRAGON ; type
+	db ICE, FIRE ; type
 	db 45 ; catch rate
 	db 65 ; base exp
 

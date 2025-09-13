@@ -806,3 +806,344 @@ SwitchPartyMon_InitVarOrSwapData:
 	pop de
 	pop hl
 	ret
+
+TypeIconsTileGraphics:
+	INCBIN "gfx/calling/types.2bpp"
+
+
+
+CallingSelectMenu:
+	;ld a, " "
+	;ldcoord_a 15, 14 ; clears this coord
+	hlcoord 3, 3
+	ld [hl], "▼"
+	push hl
+	ld b, $0
+.WaitForInput
+	ld hl, wTopMenuItemY
+	ld a, $0
+	ld [hli], a ; wTopMenuItemY
+	ld a, b
+	ld [hli], a ; wTopMenuItemX
+	inc hl
+	inc hl
+	inc hl
+	ld [hl], D_UP | D_DOWN | D_LEFT | D_RIGHT | A_BUTTON | B_BUTTON ; wMenuWatchedKeys
+.keyLoop
+	call JoypadLowSensitivity
+	ldh a, [hJoy5]
+	ld b, a
+	ld a, [wMenuWatchedKeys]
+	and b ; does the menu care about any of the pressed keys?
+	jr z, .keyLoop
+	pop hl
+	ld a, " "
+	ld [hl], a
+	bit BIT_D_RIGHT, b
+	jr nz, .rightPress
+	bit BIT_D_LEFT, b
+	jr nz, .leftPress
+	bit BIT_D_UP, b
+	jr nz, .upPress
+	bit BIT_D_DOWN, b
+	jr nz, .downPress
+	bit BIT_A_BUTTON, b
+	jp nz, .AButtonPressed ; the A button was pressed
+	jp .BButtonPressed
+.rightPress
+	;pop hl
+	;ld a, " "
+	;ld [hl], a
+	ld a, [wTopMenuItemX]
+	cp $3
+	jr z, .rightWrap
+	ld de, 4
+	add hl, de
+	ld a, [wTopMenuItemX]
+	inc a
+	ld [wTopMenuItemX], a
+	jr .finishDirPress
+.rightWrap
+	ld de, 0-12
+	add hl, de
+	ld a, [wTopMenuItemX]
+	ld a, $0
+	ld [wTopMenuItemX], a
+.finishDirPress
+	ld [hl], "▼"
+	push hl
+	jr .keyLoop
+.leftPress
+	;pop hl
+	;ld a, " "
+	;ld [hl], a
+	ld a, [wTopMenuItemX]
+	cp $0
+	jr z, .leftWrap
+	ld de, 0-4
+	add hl, de
+	ld a, [wTopMenuItemX]
+	dec a
+	ld [wTopMenuItemX], a
+	jr .finishDirPress
+.leftWrap
+	ld de, 12
+	add hl, de
+	ld a, [wTopMenuItemX]
+	ld a, $3
+	ld [wTopMenuItemX], a
+	jr .finishDirPress
+;.finishLeftPress
+	;ld [hl], "▼"
+	;push hl
+	;jr .keyLoop
+.upPress
+	;pop hl
+	;ld a, " "
+	;ld [hl], a
+	ld a, [wTopMenuItemY]
+	cp $0
+	jr z, .upWrap
+	ld de, 0-(SCREEN_WIDTH*4)
+	add hl, de
+	ld a, [wTopMenuItemY]
+	dec a
+	ld [wTopMenuItemY], a
+	jr .finishDirPress
+.upWrap
+	ld de, SCREEN_WIDTH*12
+	add hl, de
+	ld a, [wTopMenuItemY]
+	ld a, $3
+	ld [wTopMenuItemY], a
+	jr .finishDirPress
+;.finishUpPress
+	;ld [hl], "▼"
+	;push hl
+	;jp .keyLoop
+.downPress
+	;pop hl
+	;ld a, " "
+	;ld [hl], a
+	ld a, [wTopMenuItemY]
+	cp $3
+	jr z, .downWrap
+	ld de, SCREEN_WIDTH*4
+	add hl, de
+	ld a, [wTopMenuItemY]
+	inc a
+	ld [wTopMenuItemY], a
+	jr .finishDirPress
+.downWrap
+	ld de, 0-(SCREEN_WIDTH*12)
+	add hl, de
+	ld a, [wTopMenuItemY]
+	ld a, $0
+	ld [wTopMenuItemY], a
+	jr .finishDirPress
+;.finishDownPress
+	;ld [hl], "▼"
+	;push hl
+	;jp .keyLoop
+.AButtonPressed
+	call DisplayCalling
+	pop hl
+	jp .keyLoop
+.BButtonPressed
+
+	pop hl
+	ret
+
+DisplayCalling:
+	call GBPalWhiteOut
+	call ClearScreen
+	call UpdateSprites
+	ldh a, [hTileAnimations]
+	push af
+	xor a
+	ldh [hTileAnimations], a
+	;call DrawCalling
+	call DragonCalling ; logic here to pick other callings
+	ld b, SET_PAL_TRAINER_CARD
+	call RunPaletteCommand
+	call GBPalNormal
+	
+
+	call GBPalWhiteOut
+	call LoadFontTilePatterns
+	call LoadScreenTilesFromBuffer2 ; restore saved screen
+	call RunDefaultPaletteCommand
+	call ReloadMapData
+	call LoadGBPal
+	pop af
+	ldh [hTileAnimations], a
+	jp StartMenu_Calling
+
+DragonCalling:
+	hlcoord 6, 1
+	ld de, DragonCallingText
+	call PlaceString
+	call WaitForTextScrollButtonPress
+
+Calling_DrawIcons:
+	ld c, 4
+.iconLoop
+	push hl
+	;load numbers in, likely replace later with code to check points placed
+	push af
+	ld a, $D8 ;d8 is the location of the first 
+	ld [hli], a
+	inc hl
+	ld de, SCREEN_WIDTH - 1
+	add hl, de
+	;load icons in
+	pop af
+	ld [hli], a
+	inc a
+	ld [hl], a
+	inc a
+	;ld de, SCREEN_WIDTH - 1
+	add hl, de
+	ld [hli], a
+	inc a
+	ld [hl], a
+	inc a
+	ld de, 4
+	pop hl
+	add hl, de
+	dec c
+	jr nz, .iconLoop
+	ret
+
+
+StartMenu_Calling::
+	call GBPalWhiteOut
+	call ClearScreen
+	call UpdateSprites
+	ldh a, [hTileAnimations]
+	push af
+	xor a
+	ldh [hTileAnimations], a
+	call DrawCalling
+	ld b, SET_PAL_TRAINER_CARD
+	call RunPaletteCommand
+	call GBPalNormal
+	call CallingSelectMenu
+
+
+	;call WaitForTextScrollButtonPress ; wait for button press
+	call GBPalWhiteOut
+	call LoadFontTilePatterns
+	call LoadScreenTilesFromBuffer2 ; restore saved screen
+	call RunDefaultPaletteCommand
+	call ReloadMapData
+	call LoadGBPal
+	pop af
+	ldh [hTileAnimations], a
+	jp RedisplayStartMenu
+
+	; $76 is a circle tile
+CallingTitleText:
+	db $76,"CALLINGS",$76,"@"
+
+DragonCallingText:
+	db "DRAGON@"
+
+DrawCalling:
+	call DisableLCD
+	;hlcoord 0, 2
+	ld a, " "
+	;call TrainerInfo_DrawVerticalLine
+	;hlcoord 1, 2
+	;call TrainerInfo_DrawVerticalLine
+	ld hl, vChars2 tile $07
+	ld de, vChars2 tile $00
+	ld bc, $1c tiles
+	call CopyData
+	ld hl, TrainerInfoTextBoxTileGraphics ; trainer info text box tile patterns
+	ld de, vChars2 tile $77
+	ld bc, 8 tiles
+	push bc
+	call TrainerInfo_FarCopyData
+	ld hl, BlankLeaderNames
+	ld de, vChars2 tile $60
+	ld bc, $17 tiles
+	call TrainerInfo_FarCopyData
+	pop bc
+	ld hl, BadgeNumbersTileGraphics  ; badge number tile patterns
+	ld de, vChars1 tile $58
+	call TrainerInfo_FarCopyData
+	ld hl, TypeIconsTileGraphics  ; gym leader face and badge tile patterns
+	ld de, vChars2 tile $20
+	ld bc, 8 * 8 tiles
+	ld a, BANK(TypeIconsTileGraphics)
+	call FarCopyData2
+	ld hl, TextBoxGraphics
+	ld de, 13 tiles
+	add hl, de ; hl = colon tile pattern
+	ld de, vChars1 tile $56
+	ld bc, 1 tiles
+	ld a, BANK(TextBoxGraphics)
+	push bc
+	call FarCopyData2
+	pop bc
+	ld hl, TrainerInfoTextBoxTileGraphics tile 8  ; background tile pattern
+	ld de, vChars1 tile $57
+	call TrainerInfo_FarCopyData
+	call EnableLCD
+	hlcoord 2, 3
+	ld a, $20 ; start of type icons
+	call Calling_DrawIcons
+	hlcoord 2, 7
+	ld a, $30 ; second set of type icons
+	call Calling_DrawIcons
+	hlcoord 2, 11
+	ld a, $40 ; third set of type icons
+	call Calling_DrawIcons
+	hlcoord 2, 15
+	ld a, $50 ; fourth set of type icons
+	call Calling_DrawIcons
+	;ld hl, wTrainerInfoTextBoxWidthPlus1
+	;ld a, 18 + 1
+	;ld [hli], a
+	;dec a
+	;ld [hli], a
+	;ld [hl], 1
+	;hlcoord 0, 0
+	;call TrainerInfo_DrawTextBox
+	;ld hl, wTrainerInfoTextBoxWidthPlus1
+	;ld a, 16 + 1
+	;ld [hli], a
+	;dec a
+	;ld [hli], a
+	;ld [hl], 3
+	;hlcoord 1, 10
+	;call TrainerInfo_DrawTextBox
+	;hlcoord 0, 10
+	;ld a, $d7
+	;call TrainerInfo_DrawVerticalLine
+	;hlcoord 19, 10
+	;call TrainerInfo_DrawVerticalLine
+	hlcoord 5, 1
+	ld de, CallingTitleText
+	call PlaceString
+	;hlcoord 2, 2
+	;ld de, TrainerInfo_NameMoneyTimeText
+	;call PlaceString
+	;hlcoord 7, 2
+	;ld de, wPlayerName
+	;call PlaceString
+	;hlcoord 8, 4
+	;ld de, wPlayerMoney
+	;ld c, $e3
+	;call PrintBCDNumber
+	;hlcoord 9, 6
+	;ld de, wPlayTimeHours ; hours
+	;lb bc, LEFT_ALIGN | 1, 3
+	;call PrintNumber
+	;ld [hl], $d6 ; colon tile ID
+	;inc hl
+	;ld de, wPlayTimeMinutes ; minutes
+	;lb bc, LEADING_ZEROES | 1, 2
+	;jp PrintNumber
+
