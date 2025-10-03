@@ -91,7 +91,7 @@ ViridianMartClerkParcelQuestText:
 	text_end
 
 ViridianMartClerkText:
-	script_mart POKE_BALL, ANTIDOTE, PARLYZ_HEAL, FIRE_STONE, WATER_STONE
+	script_mart POKE_BALL, ANTIDOTE, PARLYZ_HEAL, RARE_CANDY
 	
 ViridianMartYoungsterText:
 	text_far _ViridianMartYoungsterText

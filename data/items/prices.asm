@@ -36,7 +36,7 @@ ItemPrices::
 	bcd3 9800  ; IRON
 	bcd3 9800  ; CARBOS
 	bcd3 9800  ; CALCIUM
-	bcd3 4800  ; RARE_CANDY
+	bcd3 0;4800  ; RARE_CANDY
 	bcd3 0  	 ; FIRE_STONE
 	bcd3 0		 ; THUNDER_STONE
 	bcd3 0 		 ; WATER_STONE
